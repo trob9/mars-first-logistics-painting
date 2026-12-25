@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>MFLColoringMod</AssemblyName>
+    <Version>2.0.0</Version>
+    <DebugType>none</DebugType>
+    <PathMap>$(MSBuildProjectDirectory)=.</PathMap>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Mars First Logistics</GameDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src\*.cs" />
+    <Reference Include="$(GameDir)\BepInEx\core\BepInEx.Core.dll;$(GameDir)\BepInEx\core\BepInEx.Unity.IL2CPP.dll;$(GameDir)\BepInEx\core\BepInEx.Unity.Common.dll;$(GameDir)\BepInEx\core\Il2CppInterop.Runtime.dll;$(GameDir)\BepInEx\core\0Harmony.dll;$(GameDir)\BepInEx\core\TerraFX.Interop.Windows.dll" Private="false" />
+    <Reference Include="$(GameDir)\BepInEx\interop\Il2Cppmscorlib.dll;$(GameDir)\BepInEx\interop\Assembly-CSharp.dll;$(GameDir)\BepInEx\interop\Rewired_Core.dll;$(GameDir)\BepInEx\interop\Unity.TextMeshPro.dll;$(GameDir)\BepInEx\interop\I2.dll;$(GameDir)\BepInEx\interop\ShapesRuntime.dll;$(GameDir)\BepInEx\interop\Unity.Mathematics.dll" Private="false" />
+    <Reference Include="$(GameDir)\BepInEx\interop\UnityEngine*.dll" Private="false" />
+  </ItemGroup>
+</Project>
