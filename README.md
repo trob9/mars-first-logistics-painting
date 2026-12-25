@@ -3,6 +3,20 @@
 A BepInEx 6 (IL2CPP) mod that lets you paint Mars. Open Photo Mode, press **P** and paint your vehicle, the ground,
 rocks, stations, cargo and the sky, in the game's own 32 part colours. The paint is still there when you drive on.
 
+![A race car with a flame livery under a sky painted like Van Gogh's Starry Night](images/starry-night.jpg)
+
+| | |
+|---|---|
+| ![The colour panel and brush](images/brush.jpg) | ![The same scene in Colouring-in mode](images/starry-night-colouring-in.jpg) |
+| The colour panel, in the game's own style | Colouring-in mode: the world turns white, your paint stays |
+| ![Writing on a mountainside](images/mountain.jpg) | ![The mountainside in Colouring-in mode](images/mountain-colouring-in.jpg) |
+| Write on a mountain by hand | The same mountain in Colouring-in mode |
+| ![The race car from the side](images/race-car.jpg) | |
+| Vehicle paint stays on when you drive | |
+
+The Starry Night and the race car were painted in the game with this mod's brush, with a script moving the mouse. The
+mountain was painted by hand.
+
 This is an unofficial fan mod, not made or supported by Shape Shop. It is a **beta**: it has been tested on one Windows
 PC with mouse and keyboard. Multiplayer, gamepads and Steam Deck are untested, and a game update may break it.
 

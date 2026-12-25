@@ -216,7 +216,7 @@ namespace MFLColoring
 
             var camera = Conf.s.mainCamera;
             World.Hit hit = default;
-            bool aimed = !(onPanel && stroke == null) && world.Cast(camera.ScreenPointToRay(mouse), out hit);
+            bool aimed = !(onPanel && stroke == null) && world.Cast(camera.ScreenPointToRay(mouse), out hit, stroke != null && strokeKind == Kind.Sky);
             if (aimed && Control.GetButtonDown(Action.EditorEyeDropper, true))
             {
                 byte picked = world.ColorAt(hit);
@@ -291,7 +291,7 @@ namespace MFLColoring
         bool Dab(Camera camera, Vector2 at, out World.Hit hit)
         {
             var ray = camera.ScreenPointToRay(at);
-            if (!world.Cast(ray, out hit) || hit.Skin.Kind != strokeKind)
+            if (!world.Cast(ray, out hit, strokeKind == Kind.Sky) || hit.Skin.Kind != strokeKind)
             {
                 hit = default;
                 return false;

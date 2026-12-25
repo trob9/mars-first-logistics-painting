@@ -518,7 +518,8 @@ namespace MFLColoring
         // ---- Painting ----
 
         /// What the player is pointing at; false when that is out of reach of the brush.
-        public bool Cast(Ray ray, out Hit hit)
+        /// A stroke on the sky goes on behind the hills, so that it leaves no bare strip along the skyline.
+        public bool Cast(Ray ray, out Hit hit, bool behindHills = false)
         {
             hit = new Hit { Distance = Reach };
             N.Vector3 origin = ray.origin.ToNumerics(), dir = N.Vector3.Normalize(ray.direction.ToNumerics());
@@ -526,7 +527,7 @@ namespace MFLColoring
                 if (Crosses(skin, origin, dir, hit.Distance)) Cast(skin, origin, dir, ref hit);
             if (hit.Skin == null)
             {
-                if (sky == null || HillAhead(ray)) return false;
+                if (sky == null || (!behindHills && HillAhead(ray))) return false;
                 hit.Distance = SkyRadius * 2;
                 Cast(sky, origin, dir, ref hit);
                 hit.Normal = -dir; // round, not flattened by the facets of the ball
@@ -563,11 +564,11 @@ namespace MFLColoring
             hit.Normal = N.Vector3.Dot(normal, dir) > 0 ? -normal : normal;
         }
 
-        /// Whether distant hills are in the way of the sky.
+        /// Whether distant hills are in the way of the sky. The game draws none beyond about 4 km.
         bool HillAhead(Ray ray)
         {
             var from = game.rfm.GetMainFrame().LocalToGlobalPosition(ray.origin);
-            for (float d = 200; d < 5000; d *= 1.08f)
+            for (float d = 200; d < 4000; d *= 1.08f)
             {
                 var p = ray.origin + ray.direction * d;
                 double x = from.x + ray.direction.x * d, y = from.y + ray.direction.y * d, z = from.z + ray.direction.z * d;
