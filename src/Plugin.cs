@@ -9,7 +9,7 @@ using HarmonyLib;
 
 namespace MFLColoring
 {
-    [BepInPlugin("tom.mfl.coloring", "MFL Coloring In", "2.0.0")]
+    [BepInPlugin("tom.mfl.coloring", "MFL Coloring In", "2.0.1")]
     public sealed class Plugin : BasePlugin
     {
         internal static ManualLogSource Logger;
